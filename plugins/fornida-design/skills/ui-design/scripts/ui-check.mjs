@@ -11,7 +11,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const AXE_PATH = path.join(HERE, "..", "vendor", "axe.min.js");
-const PINNED_PW = "1.64.1";
+const PINNED_PW = "1.65.2";
 const VIEWPORTS = { desktop: [1440, 900], laptop: [1280, 800], tablet: [834, 1112], mobile: [390, 844] };
 const SEV_ORDER = { error: 0, warning: 1, info: 2 };
 const STEP_KINDS = new Set(["click", "hover", "focus", "fill", "press", "wait", "waitFor", "addClass", "localStorage", "scrollTo"]);

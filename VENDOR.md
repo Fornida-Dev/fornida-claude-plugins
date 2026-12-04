@@ -1,7 +1,7 @@
 # Vendored plugin provenance (upstream + pinned SHA)
 
-- compound-engineering  <=  github.com/EveryInc/compound-engineering-plugin (repo root; RAW, foreign-tool mirror dirs + tests/ excluded) @ ee3695a24ae1ccb205e4334b79799cb25c060247
-- caveman  <=  github.com/JuliusBrussee/caveman  @ 3dc497a7f858c774d6e15b25e8c6120ef3a0eda8  (curated: only the plugin surface — .claude-plugin/ src/ commands/ skills/ agents/ + LICENSE, LICENSE-MIT, NOTICE, LICENSING.md, TRADEMARKS.md, README, GEMINI.md. Upstream is a large monorepo; its engine/proxy/browse/mcp/shrink/Go product dirs are not needed for the plugin and stay out. Since caveman 3.0.0 the whole repo is Apache-2.0 (formerly MIT + BSL-1.1); pre-3.0 MIT text kept in LICENSE-MIT. skip=$true in the script so the RAW automated re-vendor can't pull the monorepo in; update manually via the curated clone+copy.)
+- compound-engineering  <=  github.com/EveryInc/compound-engineering-plugin (repo root; RAW, foreign-tool mirror dirs + tests/ + site/ excluded) @ ee3695a24ae1ccb205e4334b79799cb25c060247
+- caveman  <=  github.com/JuliusBrussee/caveman  @ 41d4d9afb04a62a4ced3285326998b44895493b1  (curated: only the plugin surface — .claude-plugin/ src/ commands/ skills/ agents/ + LICENSE, LICENSE-MIT, NOTICE, LICENSING.md, TRADEMARKS.md, README, GEMINI.md. Upstream is a large monorepo; its engine/proxy/browse/mcp/shrink/Go product dirs are not needed for the plugin and stay out. Since caveman 3.0.0 the whole repo is Apache-2.0 (formerly MIT + BSL-1.1); pre-3.0 MIT text kept in LICENSE-MIT. skip=$true in the script so the RAW automated re-vendor can't pull the monorepo in; update manually via the curated clone+copy.)
 - superclaude  <=  github.com/SuperClaude-Org/SuperClaude_Framework (/plugins/superclaude) @ 1b81e51db955126ec8983769b96dec575d730c05
 - github  <=  github.com/anthropics/claude-plugins-official (/external_plugins/github) @ 0fbfda5a91f4adc311daca25acc99132f40f0b6e
 - superpowers  <=  github.com/obra/superpowers  @ 22f0b463e7a5e579904dd6211a520321035526f7
@@ -12,7 +12,7 @@
 - fornida-design  (2026-11-04)  Fornida's frontend design skill + `ui-check` measurement tool. Not in
   `setup-fornida-plugins.ps1`; the re-vendor script never touches it. Contains content adapted from
   pbakaus/impeccable @ 5af4319 (Apache-2.0) and nextlevelbuilder/ui-ux-pro-max-skill @ ccce51c (MIT), and bundles
-  axe-core 4.14.0 (MPL-2.0) unmodified. Provenance, changes and licenses: `plugins/fornida-design/NOTICE.md`.
+  axe-core 4.14.1 (MPL-2.0) unmodified. Provenance, changes and licenses: `plugins/fornida-design/NOTICE.md`.
 
 ## No Fornida overlays — plugins are vendored RAW
 
@@ -25,6 +25,12 @@ upstream with no overlay to clobber or re-apply.
 
 (Earlier versions overlaid a forced output style + hook-neutralized `plugin.json`
 onto caveman here; that was moved to the kit so this repo stays a clean passthrough.)
+
+### Held back
+
+- **superclaude stays at 4.3.0** (2026-12-04). Upstream 4.3.1 (`ad307ed`) adds two `prompt`-type hooks:
+  one on every Write/Edit and one on Stop. Each is an extra model call for everyone with the plugin
+  loaded. Re-check on the next manual re-vendor; take it only if those hooks are gone or stripped.
 
 ### Local patches (re-apply or drop on the next caveman re-vendor)
 
