@@ -53,6 +53,6 @@ No argument: run the loop above with the vocabulary table. Surface type and audi
 
 ## Requirements and safety
 
-- Node 22+ LTS, Playwright, and an installed Chrome or Edge. If ui-check reports Playwright missing, tell the human it is a new tool and ask first, then install it once per user: `npm i -g playwright-core@1.64.1` (pinned; drives the installed Chrome or Edge; no browser download, no change to the client repo).
+- Node 22+ LTS, Playwright, and an installed Chrome or Edge. If ui-check reports Playwright missing, tell the human it is a new tool and ask first, then install it once per user: `npm i -g playwright-core@1.65.2` (pinned; drives the installed Chrome or Edge; no browser download, no change to the client repo).
 - Point ui-check at local or dev/test environments only. Never at production with real client data. Screenshots and reports go to a temp folder by default; if `--out` is inside the repo, git-ignore it. Never commit them, or a storage-state file.
 - Exit codes: 0 clean, 2 findings, 1 tool error. A tool error is not a clean result: report it. If ui-check cannot run at all, say "unmeasured" and follow "When ui-check cannot run" in ui-check.md.

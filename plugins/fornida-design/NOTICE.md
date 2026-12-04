@@ -25,10 +25,10 @@ under its own license; full texts are in `LICENSES/`. All may be used commercial
 
 ## axe-core (MPL-2.0), bundled unmodified
 
-- `skills/ui-design/vendor/axe.min.js` is axe-core 4.14.0 from npm (integrity
-  sha512-9WTZxEjsZ7b13TH8JPmbV2z8CHbl80/2hm3XPEG4JgNdQLK81IBRXmSxHfMAOkSqQeRxT/0dwNDz2GOm3zzpcQ==), unmodified.
+- `skills/ui-design/vendor/axe.min.js` is axe-core 4.14.1 from npm (integrity
+  sha512-FHfa+lmNjQZfJz1q8wKqIDwC6DExcHt/pkjNQb09a3NPjCKg2rhu5qb2S4r76ASyFNNtuFooJpZe37OgudVGtQ==), unmodified.
   Copyright Deque Systems, Inc. Source: https://github.com/dequelabs/axe-core. Source code of the bundled version
-  (MPL-2.0 Section 3.2): https://github.com/dequelabs/axe-core/tree/v4.14.0.
+  (MPL-2.0 Section 3.2): https://github.com/dequelabs/axe-core/tree/v4.14.1.
 - License: `LICENSES/axe-core-MPL-2.0.txt` (and its third-party notices, `LICENSES/axe-core-3RD-PARTY.txt`).
 
 ## Ideas, no code

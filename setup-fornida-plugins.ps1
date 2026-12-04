@@ -57,8 +57,10 @@ $Plugins = @(
     # 'tests' excluded: CE ships tests/fixtures/*/.claude-plugin/plugin.json — nested plugin
     # manifests that the claude.ai-hosted marketplace validator rejects ("plugin.json must be
     # at .claude-plugin/plugin.json at the plugin root; found nested"). Dev-only, not runtime.
+    # 'site' excluded (2026-12-04): CE's Jekyll docs site. Not part of the plugin; its Gemfile.lock only drew
+    # Dependabot PRs against vendored build tooling.
     @{ name = 'compound-engineering'; repo = 'EveryInc/compound-engineering-plugin'; branch = 'main'; subpath = '';
-       exclude = @('.agy', '.cursor-plugin', '.codex-plugin', '.kimi-plugin', '.opencode', '.pi', '.agents', '.junie', 'tests') },
+       exclude = @('.agy', '.cursor-plugin', '.codex-plugin', '.kimi-plugin', '.opencode', '.pi', '.agents', '.junie', 'tests', 'site') },
     # caveman is skip=$true: upstream restructured into a ~1300-file monorepo (Go proxy
     # engine, packages, evals, dist...). Only a small slice is the Claude plugin; the
     # engine/proxy/rewriter/browse/mcp/shrink/shared-platform dirs are the product —
