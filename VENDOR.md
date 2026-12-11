@@ -1,11 +1,11 @@
 # Vendored plugin provenance (upstream + pinned SHA)
 
-- compound-engineering  <=  github.com/EveryInc/compound-engineering-plugin (repo root; RAW, foreign-tool mirror dirs + tests/ + site/ excluded) @ ee3695a24ae1ccb205e4334b79799cb25c060247
+- compound-engineering  <=  github.com/EveryInc/compound-engineering-plugin (repo root; RAW, foreign-tool mirror dirs + tests/ + site/ excluded) @ 6e78c80ad2dfeb225c4a22ddaa1eb77ee14840d2
 - caveman  <=  github.com/JuliusBrussee/caveman  @ 41d4d9afb04a62a4ced3285326998b44895493b1  (curated: only the plugin surface — .claude-plugin/ src/ commands/ skills/ agents/ + LICENSE, LICENSE-MIT, NOTICE, LICENSING.md, TRADEMARKS.md, README, GEMINI.md. Upstream is a large monorepo; its engine/proxy/browse/mcp/shrink/Go product dirs are not needed for the plugin and stay out. Since caveman 3.0.0 the whole repo is Apache-2.0 (formerly MIT + BSL-1.1); pre-3.0 MIT text kept in LICENSE-MIT. skip=$true in the script so the RAW automated re-vendor can't pull the monorepo in; update manually via the curated clone+copy.)
 - superclaude  <=  github.com/SuperClaude-Org/SuperClaude_Framework (/plugins/superclaude) @ 1b81e51db955126ec8983769b96dec575d730c05
-- github  <=  github.com/anthropics/claude-plugins-official (/external_plugins/github) @ 0fbfda5a91f4adc311daca25acc99132f40f0b6e
+- github  <=  github.com/anthropics/claude-plugins-official (/external_plugins/github) @ 60e6c443233dcc096fe1b0f571d009689815ad92
 - superpowers  <=  github.com/obra/superpowers  @ 22f0b463e7a5e579904dd6211a520321035526f7
-- vercel  <=  github.com/vercel/vercel-plugin  @ 74b6fd883d4e5d6a4a1956ef0ff7aa9535d818e1
+- vercel  <=  github.com/vercel/vercel-plugin  @ f119ad9d892e8d44daf5f3adfe1d851796c725f4
 
 ## First-party plugins (Fornida-authored, not vendored)
 

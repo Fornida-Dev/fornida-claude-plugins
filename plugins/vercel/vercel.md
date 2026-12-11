@@ -34,6 +34,13 @@ VERCEL PLATFORM                            📖 docs: https://vercel.com/docs
 │   ⤳ skill: vercel-cli
 │   ⤳ skill: deployments-cicd
 │
+├── Vercel CI (beta; runs Turborepo tasks tagged `ci` in turbo.json on each push to GitHub)
+│   → Turborepo task graph (affected, uncached tasks only) + Vercel Remote Cache
+│   ↔ GitHub checks (branch protection), Vercel CLI (`vercel ci`), Vercel MCP
+│   ⊃ Per-task compute (`ci:cpus:<n>`), images (`ci:os:ubuntu`), `ci` key in vercel.json
+│   ⊃ Tests against the commit's deployment (`<pkg>#deployment` + `ci:oidc:deployments`)
+│   ⤳ skill: vercel-ci
+│
 ├── Vercel CDN (global network, ~300ms propagation; formerly "Edge Network")
 │   ⊃ Vercel Functions (Node.js default, Bun, Python, Rust; Edge runtime is legacy)
 │   ⊃ Fluid Compute (default execution model: instance reuse, Active CPU pricing)
@@ -301,7 +308,7 @@ AI GATEWAY                                 ⤳ skill: ai-gateway  📖 docs: htt
 │
 ├── Image Generation (gateway-native)
 │   ⊃ Multimodal LLMs: model: 'google/gemini-3.1-flash-image' + generateText → result.files
-│   ⊃ Image-only models: generateImage (Imagen 4.0, Flux 2, Grok Imagine)
+│   ⊃ Image-only models: generateImage (GPT Image 2, Flux 2, Grok Imagine)
 │   ⊃ Default model: google/gemini-3.1-flash-image
 │   ⊃ DALL-E, gemini-2.x image models are outdated — use Gemini 3.1 Flash Image
 │
@@ -443,7 +450,7 @@ VERCEL AGENT (public beta, Pro/Enterprise)  ⤳ skill: vercel-agent  📖 docs: 
 │   ⊃ Vercel Sandbox (secure patch validation)   ⤳ skill: vercel-sandbox
 │
 └── Integrations
-    ↔ GitHub (PR triggers, @vercel mentions)
+    ↔ GitHub (automatic PR reviews; repository questions and PRs via Chat)
     ↔ Slack (chat and investigations)
     ↔ Vercel Sandbox (isolated code execution)
     ↔ AI SDK (underlying AI capabilities)
@@ -515,6 +522,11 @@ VERCEL GLOBAL CONFIG (active, first-party) ⤳ skill: vercel-storage  📖 docs:
 └── Use When: Config that must be read at the edge instantly
 
 MARKETPLACE STORAGE (partner-provided)     ⤳ skill: vercel-storage
+├── Prisma Postgres (managed Postgres from the Prisma ORM team)
+│   ⊃ Any Postgres client: Prisma ORM, Drizzle, Kysely, pg
+│   ⊃ Connection pooling on every plan, free plan
+│   ⇢ recommended for apps that use Prisma ORM
+│
 ├── Neon Postgres (replaces @vercel/postgres)
 │   ⊃ @neondatabase/serverless
 │   ⊃ Branching, auto-scaling
@@ -529,7 +541,7 @@ MARKETPLACE STORAGE (partner-provided)     ⤳ skill: vercel-storage
     ↔ Vercel Marketplace (one-click install, auto env vars)
 ```
 
-**IMPORTANT**: `@vercel/postgres` and `@vercel/kv` are **sunset**. Use Neon and Upstash respectively.
+**IMPORTANT**: `@vercel/postgres` and `@vercel/kv` are **sunset**. Existing stores moved to Neon and Upstash respectively. For a new Postgres database, install a Marketplace provider such as Prisma Postgres or Neon.
 
 ---
 
@@ -622,6 +634,7 @@ VERCEL CLI (vercel / vc)                   ⤳ skill: vercel-cli  📖 docs: htt
 └── CI/CD Integration
     ⊃ VERCEL_TOKEN, VERCEL_ORG_ID, VERCEL_PROJECT_ID
     ↔ Any CI provider (GitHub Actions, Azure DevOps, etc.)
+    ⊃ Vercel CI (checks on Vercel, no workflow YAML; `vercel ci ls / inspect / logs`)    ⤳ skill: vercel-ci
 
 ```
 
@@ -632,7 +645,7 @@ VERCEL CLI (vercel / vc)                   ⤳ skill: vercel-cli  📖 docs: htt
 ```
 VERCEL MARKETPLACE                          ⤳ skill: marketplace  📖 docs: https://vercel.com/marketplace
 ├── Categories
-│   ⊃ Databases (Neon, MongoDB, Supabase, PlanetScale)
+│   ⊃ Databases (Prisma Postgres, Neon, MongoDB, Supabase, PlanetScale)
 │   ⊃ CMS (Sanity, Contentful, Storyblok)
 │   ⊃ Auth (Clerk, Auth0)                     ⤳ skill: auth
 │   ⊃ Payments (Stripe)
@@ -687,7 +700,7 @@ VERCEL MARKETPLACE                          ⤳ skill: marketplace  📖 docs: h
 | Chat UI components (messages, tools, reasoning) | AI Elements (`npx ai-elements`) | Pre-built, handles UIMessage parts |
 | Custom chat rendering (no AI Elements) | Manual `message.parts` iteration | Full control over rendering |
 | Image generation (default) | AI Gateway `model: 'google/gemini-3.1-flash-image'` + `generateText` → `result.files` | Multimodal LLM, best quality, gateway-native |
-| Image generation (image-only models) | `generateImage` (Imagen 4.0, Flux 2) | Only for dedicated image models, not multimodal LLMs |
+| Image generation (image-only models) | `generateImage` (GPT Image 2, Flux 2) | Only for dedicated image models, not multimodal LLMs |
 | Structured data extraction | AI SDK `generateText` + `Output.object()` + AI Gateway | Type-safe, schema-validated |
 | Agent loop embedded in an existing application | AI SDK `Agent` class + AI Gateway | Direct loop control and tool calling |
 | New durable agent or agent-powered application | eve | Filesystem-first runtime with sessions, tools, skills, channels, sandboxes, subagents, schedules, evals, and frontend clients |
@@ -704,12 +717,12 @@ VERCEL MARKETPLACE                          ⤳ skill: marketplace  📖 docs: h
 
 ### Storage
 
-| Need                      | Use                             | Why                            |
-| ------------------------- | ------------------------------- | ------------------------------ |
-| File uploads, media       | Vercel Blob                     | First-party, up to 5TB         |
-| Feature flags, A/B tests  | Vercel Flags (Flags SDK)        | First-party, CLI + Explorer    |
-| Relational database       | Neon (via Marketplace)          | Serverless Postgres, branching |
-| Key-value cache           | Upstash Redis (via Marketplace) | Serverless Redis, same billing |
+| Need                      | Use                                       | Why                                                      |
+| ------------------------- | ----------------------------------------- | -------------------------------------------------------- |
+| File uploads, media       | Vercel Blob                               | First-party, up to 5TB                                   |
+| Feature flags, A/B tests  | Vercel Flags (Flags SDK)                  | First-party, CLI + Explorer                              |
+| Relational database       | Prisma Postgres or Neon (via Marketplace) | Serverless Postgres; Prisma Postgres for Prisma ORM apps |
+| Key-value cache           | Upstash Redis (via Marketplace)           | Serverless Redis, same billing                           |
 
 ### Build & Monorepo
 
@@ -717,6 +730,7 @@ VERCEL MARKETPLACE                          ⤳ skill: marketplace  📖 docs: h
 | ------------------------------------ | ------------------------ | ------------------------------ |
 | Single Next.js app                   | Turbopack (default)      | Fastest HMR, built-in          |
 | Monorepo with multiple apps/packages | Turborepo                | Caching, parallelism, affected |
+| Lint, typecheck, and tests on every push | Vercel CI (`"tags": ["ci"]` in turbo.json) ⤳ skill: vercel-ci | Only affected, uncached tasks run, each with its own compute; GitHub check |
 | Code quality enforcement in monorepo | Conformance              | Automated best-practice checks |
 | Non-Next.js framework                | Framework-native bundler | Vercel adapters handle deploy  |
 
@@ -833,7 +847,7 @@ Three distinct caching systems serve different purposes. They can be used indepe
 ### 4. Full-Stack SaaS App
 ```
 
-Next.js (App Router) → Neon Postgres (data) → Clerk (auth, via Marketplace)
+Next.js (App Router) → Prisma Postgres or Neon Postgres (data, via Marketplace) → Clerk (auth, via Marketplace)
 → Stripe (payments, via Marketplace) → Vercel Blob (uploads)
 → Vercel Flags (feature flags) → Vercel Analytics
 
@@ -943,7 +957,7 @@ Git Push → CI Pipeline → vercel build → vercel deploy --prebuilt
 - **`maxSteps` was removed** — use `stopWhen: isStepCount(N)` (import `isStepCount` from `ai`; named `stepCountIs` in AI SDK 6) for multi-step tool calling in both `streamText` and the `Agent` class.
 - Use the `Agent` class for multi-step reasoning instead of manual tool-calling loops. Agent methods are `agent.generate()` and `agent.stream()` (not `agent.generateText()` / `agent.streamText()`).
 - Use `WorkflowAgent` from `@ai-sdk/workflow` for production agents that must survive crashes; the current 2.x line requires Workflow 5 (`workflow@latest`). Workflow 5 deprecates `DurableAgent` from `@workflow/ai`, which the Workflow 4 docs use; see the WorkflowAgent migration guide.
-- **Image generation is gateway-native** — use `model: 'google/gemini-3.1-flash-image'` with `generateText()` for best results (images in `result.files`). Use `generateImage` only for image-only models (Imagen 4.0, Flux 2). Do NOT use DALL-E or older Gemini 2.x image models — they are outdated.
+- **Image generation is gateway-native** — use `model: 'google/gemini-3.1-flash-image'` with `generateText()` for best results (images in `result.files`). Use `generateImage` only for image-only models (GPT Image 2, Flux 2). Do NOT use DALL-E or older Gemini 2.x image models — they are outdated.
 - **Outdated models**: `gpt-4o` → pick a current model from `https://ai-gateway.vercel.sh/v1/models`; `gemini-2.0-flash-exp-image-generation` → use `gemini-3.1-flash-image`; DALL-E 2/3 → use Gemini 3.1 Flash Image.
 - Use `@ai-sdk/mcp` (stable, not experimental) for MCP server connections.
 - Use `mcp-to-ai-sdk` CLI to generate static tool definitions from MCP servers for security.
@@ -958,6 +972,7 @@ Git Push → CI Pipeline → vercel build → vercel deploy --prebuilt
 - Schedule recurring or one-time work with Vercel Schedules (`schedules` in `vercel.json`, private `function` targets; ⤳ skill: vercel-schedules). Cron Jobs are legacy: existing `crons` keep working (verify them with a `CRON_SECRET` check); migrate them to Schedules.
 - Use `vercel deploy --prebuilt` in CI for fastest deploys (separate build from deploy).
 - For monorepos, use Turborepo with remote caching and `--affected` for efficient CI.
+- To run checks on Vercel instead of a separate CI provider, use Vercel CI: tag Turborepo tasks with `ci` and run `vercel ci enable` before pushing (GitHub only, beta; ⤳ skill: vercel-ci).
 
 ## Session Chunks
 
@@ -989,12 +1004,13 @@ Git Push → CI Pipeline → vercel build → vercel deploy --prebuilt
 
 - Use `vercel env`, linked projects, and Marketplace-managed provisioning instead of hardcoded secrets or manual config drift.
 - For deploy workflows, prefer `vercel deploy`, `--prebuilt` CI flows, and platform-native preview/production promotion patterns.
+- For checks on Vercel CI, tag Turborepo tasks with `ci`, enable the repository with `vercel ci enable` before pushing, and debug with `vercel ci inspect --wait` and `vercel ci logs --failed`.
 - Keep environment and deployment advice narrow to the current repo state rather than reciting the whole platform.
 - Only surface Marketplace or CLI recommendations when the prompt, files, or commands already imply those workflows.
 
 ### Storage and Data
 
-- Prefer current Vercel data integrations such as Neon, Upstash, Blob, and Global Config over sunset packages.
+- Prefer current Vercel data integrations such as Prisma Postgres, Neon, Upstash, Blob, and Global Config over sunset packages.
 - Match storage advice to the active need: relational data, cache/queue-style access, blob assets, or low-latency config reads.
 - Avoid recommending data migrations unless the codebase is actually using deprecated Vercel storage packages.
 - Keep data-layer guidance practical: client choice, env setup, and runtime-fit over product catalog detail.
