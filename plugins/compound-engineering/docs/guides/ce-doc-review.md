@@ -10,7 +10,7 @@ It is the sibling of `/ce-code-review` for the docs side, and it is not a verdic
 
 ---
 
-If the repo declares [Compound Packs](./packs.md) in its `packs` config, reviewers receive the resolved packs and flag document content that contradicts a matching pack rule, citing `(pack: <id>, <path within the pack>)`.
+If the repo declares [Compound Packs](./packs.md) under `uses:` in its root `compound.yaml`, reviewers receive the resolved packs and flag document content that contradicts a matching pack rule, citing `(pack: <id>, <path within the pack>)`.
 
 ## TL;DR
 
@@ -162,7 +162,7 @@ Findings lead with a recommendation and a one-sentence consequence that names no
 
 ### Which model the reviewers run on
 
-In Codex, every reviewer subagent, the lite reviewer included, runs on `gpt-6.1-terra` at high reasoning effort. On other hosts each reviewer keeps its own tier. The orchestrator always stays on the session model. `review_subagents` in CE config sets the model and effort per harness, and a model you name in conversation or project instructions wins over both. If the host refuses the model, that reviewer runs once more on the session model and Coverage names the refused model. See the [configuration reference](./configuration.md).
+In Codex, every reviewer subagent, the lite reviewer included, runs on `gpt-6.1-terra` at high reasoning effort. On other hosts each reviewer keeps its own tier (in Antigravity's `invoke_subagent`, `inherit` for session-model lenses and `flash` for mid-tier and multi-step extraction lenses). The orchestrator always stays on the session model. `review_subagents` in CE config sets the model and effort per harness, and a model you name in conversation or project instructions wins over both. If the host refuses the model, that reviewer runs once more on the session model and Coverage names the refused model. See the [configuration reference](./configuration.md).
 
 ### Cross-model judgment pass
 

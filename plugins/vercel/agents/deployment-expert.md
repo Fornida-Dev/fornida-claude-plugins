@@ -89,7 +89,7 @@ Build failed?
 ├─ Build failed with "exceeded the unzipped maximum size of 250 MB"?
 │  ├─ Trim with excludeFiles / outputFileTracingExcludes first
 │  └─ Then large functions beta: VERCEL_SUPPORT_LARGE_FUNCTIONS=1 (5 GB, Node/Bun/Python)
-├─ 413 FUNCTION_PAYLOAD_TOO_LARGE? → 4.5 MB body cap; use Blob client uploads or streaming
+├─ 413 FUNCTION_PAYLOAD_TOO_LARGE? → 4.5 MB default body cap; use Blob client uploads, streaming, or the 20 MiB request-body beta (VERCEL_SUPPORT_LARGE_REQUEST_BODY=1 + Performance 4 GB memory, Pro/Ent; Node/Bun/Python, not Edge)
 └─ Container image? → Is it listening on port 80 (or $PORT)? Is it holding state between requests?
 ```
 
@@ -361,6 +361,7 @@ jobs:
 | Source | What it checks |
 | --- | --- |
 | Vercel ([native](https://vercel.com/docs/deployment-checks#native-deployment-checks)) | Runs the `lint` and `typecheck` (or `type-check`, `check-types`) scripts from `package.json`, skipping a check with no matching script, plus Vercel-provided checks such as Microfrontends Config Present and Flag Definitions Present. Each check can be limited to specific environments |
+| [Vercel CI](https://vercel.com/docs/deployment-checks#vercel-ci) | Vercel CI tasks for the deployment's package and its dependencies, or filtered tasks by name and package. Requires Vercel CI enabled for the repository |
 | GitHub | Commit statuses and GitHub Actions check runs on the deployed commit. Requires Vercel for GitHub |
 | Integrations | Marketplace integrations for testing, monitoring, and observability |
 

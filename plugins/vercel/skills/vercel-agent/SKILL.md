@@ -63,18 +63,18 @@ Dashboard chat, Slack chat, Investigations, Code Review, and Security Review are
 - Vercel Agent can make a supported change directly or open a pull request, depending on the task.
 
 ### Code Review
-- Automatic PR analysis triggered on push or via `@vercel` mention in PR comments
+- Automatic PR analysis when a pull request is opened or reopened or commits are pushed to it; draft PRs are skipped by default and reviewed when marked ready for review, unless draft reviews are enabled. PRs authored by Dependabot and Renovate are skipped. To ask about a repository or request a code change, use Chat
 - Multi-step reasoning: identifies security vulnerabilities, logic errors, performance issues
 - Generates and validates patches in **Vercel Sandbox** (secure execution)
 - Supports inline suggestions and full patch proposals
 
 ### Security Review
-- Reviews code for security vulnerabilities and reports findings to the team's **Vulnerabilities** dashboard and as a GitHub check
-- Read and triage findings with `vercel security vulnerabilities` (see the vercel-cli skill's `references/security.md`)
+- Reviews code for security vulnerabilities and reports findings to the team's **Vulnerabilities** dashboard, as a GitHub check, and as pull request comments on private and internal repositories
+- Read and triage findings with `vercel security vulnerabilities` (see the vercel-cli skill's `references/security.md`). When a check or pull request comment reports a finding, fetch it this way before fixing it
 
 ### Investigation
 - Analyzes anomaly alerts, failed deployments, runtime errors, cost issues, and performance issues using project logs and metrics.
-- Observability Plus includes 10 investigations per billing cycle. Additional investigations are billed by token use.
+- Requires Observability Plus and is billed by token use.
 
 ### Installation
 - Auto-installs Web Analytics and Speed Insights SDKs
@@ -86,7 +86,6 @@ Dashboard chat, Slack chat, Investigations, Code Review, and Security Review are
 
 - Paid Vercel Agent work uses the underlying provider inference rate with no markup, plus a Vercel Token Rate of $0.25 per million input, output, and cached tokens.
 - Chat and Slack share 50 free messages per team member per day during the beta (resets 00:00 UTC); approving a proposed plan is charged even with free messages left.
-- Observability Plus includes 10 investigations per billing cycle.
 - Installation has no Agent charge, though installed products retain their normal usage charges.
 
 ## Configuration
@@ -95,7 +94,7 @@ Select **Agent** in the top-right corner of the Vercel dashboard to start a conv
 
 ## When to Use
 
-- Automated security and quality checks on every PR
+- Automated security and quality checks on eligible pull requests
 - Root-cause analysis when anomaly alerts fire
 - Questions and approved operational actions from the dashboard or Slack
 - Quick SDK installation for analytics/monitoring
