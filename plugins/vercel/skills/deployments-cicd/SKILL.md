@@ -66,7 +66,7 @@ vercel
 vercel deploy
 ```
 
-Git pushes to non-production branches make previews. A project's first deploy goes to production. To undo it, ask the user, then run `vercel remove <id> --yes`.
+Git pushes to non-production branches make previews. A project's first deploy goes to production. To undo it, ask the user, then run `vercel remove <id> --confirm-name <id>` (CLI 65.15+).
 
 ### Production Deployment
 
@@ -134,7 +134,7 @@ vercel logs --deployment <url>
 
 ### When to Add a CI Pipeline
 
-The Git integration builds every push, posts preview URLs on pull requests, and deploys the production branch. Use CI for what Vercel does not run: tests, security scans, performance budgets, and approval gates. Gate releases on them with [Deployment Checks](references/deployment-checks.md) while Vercel keeps building. Deploy from CI only when the build must run in your runner, such as to keep source code off Vercel or for GitHub Enterprise Server.
+The Git integration builds every push, posts preview URLs on pull requests, and deploys the production branch. Run tests, scans, and approval gates in CI, either Vercel CI (`vercel-ci` skill) or your existing provider. Gate releases on them with [Deployment Checks](references/deployment-checks.md) while Vercel keeps building. Deploy from CI only when the build must run in your runner, such as to keep source code off Vercel or for GitHub Enterprise Server.
 
 ### Required Environment Variables
 
@@ -244,7 +244,7 @@ jobs:
 1. **Always use `--prebuilt` in CI** — separates build from deploy, enables build caching and test gates
 2. **Use `vercel pull` before build** — ensures correct env vars and project settings
 3. **Release only tested builds** — Deployment Checks (Git) or staged production builds (CLI)
-4. **Use OIDC federation for runtime backend access** — lets Vercel functions auth to AWS/GCP without static secrets (does not replace `VERCEL_TOKEN` for CLI)
+4. **Use OIDC federation for runtime backend access** — lets Vercel functions auth to AWS/GCP without static secrets
 5. **Pin the Vercel CLI version in CI** — `npm install -g vercel@latest` can break unexpectedly
 6. **Add `--yes` flag in CI** — prevents interactive prompts from hanging pipelines
 

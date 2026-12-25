@@ -1,7 +1,7 @@
 ---
 name: vercel-sandbox
 description: Vercel Sandbox guidance — ephemeral Firecracker microVMs for running untrusted code safely. Supports AI agents, code generation, and experimentation. Use when executing user-generated or AI-generated code in isolation, or when streaming a sandbox desktop for graphical applications and computer-use agents.
-summary: "Run untrusted/AI-generated code in ephemeral Firecracker microVMs via @vercel/sandbox. Core loop: `const s = await Sandbox.create(); try { const r = await s.runCommand('python3', ['-c', code]); } finally { await s.stop(); }`. runCommand has no shell (wrap pipes/redirects in `bash -c`) and does not throw on non-zero exit (check r.exitCode). Default image is Ubuntu (`apt-get update` before install). Persistence is on by default (auto-snapshot on stop, resume by name; only the filesystem survives). For untrusted code use `networkPolicy: 'deny-all'`, a short `timeout`, and `persistent: false`. Credential brokering: a firewall `transform` injects a secret header on egress so the VM never holds it. AI agents reach models with no API key via the AI Gateway (`https://ai-gateway.vercel.sh`, `Authorization: Bearer $VERCEL_OIDC_TOKEN`) — the token is not auto-injected, so pass it via `env` or broker it. Desktop streaming for graphical apps and computer-use agents: create from the public image `vercel-labs/screen-relay/sandbox-desktop:<version>` with port 8080 published, then run `screen-relay up -d --public <sandbox URL>` in it for a viewer link (treat the link as a secret). Full docs: https://vercel.com/docs/sandbox"
+summary: "Run untrusted/AI-generated code in ephemeral Firecracker microVMs via @vercel/sandbox. Core loop: `const s = await Sandbox.create(); try { const r = await s.runCommand('python3', ['-c', code]); } finally { await s.stop(); }`. runCommand has no shell (wrap pipes/redirects in `bash -c`) and does not throw on non-zero exit (check r.exitCode). Default image is Ubuntu (`apt-get update` before install). Persistence is on by default (auto-snapshot on stop, resume by name; only the filesystem survives). For untrusted code use `networkPolicy: 'deny-all'`, a short `timeout`, and `persistent: false`. Credential brokering: a firewall `transform` injects a secret header on egress so the VM never holds it. AI agents reach models with no API key via the AI Gateway: create with `credentials: { aiGateway: true }` (CLI `--credentials=ai-gateway`; `@vercel/sandbox` 5.3+) and the firewall injects a short-lived credential on egress, so nothing is passed into the VM. Desktop streaming for graphical apps and computer-use agents: create from the public image `vercel-labs/screen-relay/sandbox-desktop:<version>` with port 8080 published, then run `screen-relay up -d --public <sandbox URL>` in it for a viewer link (treat the link as a secret). Full docs: https://vercel.com/docs/sandbox"
 metadata:
   priority: 4
   docs:
@@ -197,6 +197,7 @@ const sandbox = await Sandbox.create({
   snapshotExpiration: ms("7d"), // Default TTL for snapshots. Use 0 for no expiration.
   region: "<region>", // Optional, defaults to iad1. Any Vercel region, e.g. sfo1, fra1, hnd1, syd1.
   failoverRegions: ["<region>"], // Optional, e.g. ["sfo1", "fra1"]. Must not include `region`.
+  architecture: "arm64", // Optional, "amd64" or "arm64".
 });
 
 console.log(sandbox.name);
@@ -297,6 +298,23 @@ await sandbox.runCommand("npm", ["install"]);
 - Covers installs with npm, pnpm, and Bun. Publishing from the sandbox stays unauthenticated.
 - When the team has no npm credentials, creation fails with a 400 error.
 - CLI: `sandbox create --credentials=npm`.
+
+### With AI Gateway Credentials
+
+Pass `credentials: { aiGateway: true }` when the sandbox runs a coding agent or code that calls AI Gateway. Vercel injects a short-lived AI Gateway credential into the sandbox network policy, so requests authenticate with no API key inside the sandbox.
+
+```typescript
+const sandbox = await Sandbox.create({ credentials: { aiGateway: true } });
+await sandbox.runCommand("fx", [
+  "ask",
+  "Write a TypeScript function that debounces another function.",
+]);
+```
+
+- fx, Claude Code, Codex, OpenCode, and Pi in the default image work with no other configuration.
+- `AI_GATEWAY_API_KEY` holds a placeholder value in the sandbox. Leave it set.
+- When the network policy doesn't allow `ai-gateway.vercel.sh`, creation fails with a 400 error.
+- CLI: `sandbox create --credentials=ai-gateway`, or add an agent name such as `fx` to open it.
 
 ### From Tarball
 
@@ -1254,6 +1272,7 @@ sandbox create --snapshot-expiration 7d      # Default snapshot TTL
 sandbox create --keep-last-snapshots 1       # Retention policy
 sandbox create --tag env=staging             # Repeatable
 sandbox create --region <region>             # Defaults to iad1; any Vercel region, e.g. sfo1, fra1, hnd1, syd1
+sandbox create --architecture arm64          # amd64 or arm64
 sandbox create --failover-regions <region>,<region>  # Comma-separated
 sandbox create --failover-regions none               # No failover, overrides the project default
 
